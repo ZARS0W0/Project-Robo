@@ -1,0 +1,41 @@
+How My Interactive Dashboard Works
+
+For this project, I built an interactive web dashboard that combines modern web technologies with 3D graphics. Let me break down what I did and how everything works together.
+
+What I Built:
+The main page shows a sleek dark-themed dashboard with an interactive 3D scene embedded in it. On the left side, there's text explaining what the 3D feature is about, and on the right side, there's an actual 3D model that users can interact with (they can rotate it, zoom in/out, etc).
+
+Technologies I Used:
+
+1. Next.js & React
+I used Next.js as the framework because it makes building React applications much easier. React helps me create reusable components - think of them like building blocks that I can use multiple times throughout the app.
+
+2. TypeScript
+Instead of regular JavaScript, I used TypeScript which adds type safety. This basically means it catches errors before the code even runs, making everything more reliable.
+
+3. Tailwind CSS
+For styling, I used Tailwind CSS which lets me style elements directly in the code using utility classes. It's way faster than writing custom CSS for everything.
+
+4. Spline
+This is the cool part - Spline is a 3D design tool that lets me create and embed interactive 3D scenes. I designed a 3D model using their online editor, and then embedded it into my website.
+
+How It Actually Works:
+
+The Main Page (page.tsx):
+This is the home page of the dashboard. It's set up as a "client component" which means it runs in the browser and can handle user interactions. I created a full-screen layout with a black background, and inside it, I placed a Card component.
+
+Inside the card, I split things into two sections:
+- Left side: Contains the heading "Interactive 3D" and some descriptive text
+- Right side: Contains the actual 3D Spline scene
+
+I also added a "Spotlight" effect that creates a subtle light effect across the top of the card to make it look more polished.
+
+The Spline Component (spline-scene.tsx):
+This is where the 3D magic happens. I created a custom React component that loads the Spline 3D scene. Here's what makes it smart:
+
+- It uses "lazy loading" which means the 3D content doesn't load immediately when the page opens. Instead, it waits until it's actually needed. This makes the initial page load much faster.
+
+- While the 3D scene is loading, it shows a loading spinner so users know something is happening.
+
+- Once loaded, it displays the full interactive 3D model from the Spline URL I created.
+
